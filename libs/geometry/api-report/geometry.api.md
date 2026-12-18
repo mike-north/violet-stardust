@@ -11,6 +11,9 @@ export function distance(a: Point, b: Point): number;
 export function experimentalBounds(points: readonly Point[]): readonly [Point, Point];
 
 // @public
+export const origin: Point;
+
+// @public
 export type PathKeys<T> = T extends object ? { [K in keyof T & string]: T[K] extends object ? `${K}.${PathKeys<T[K]>}` | K : K; }[keyof T & string] : never;
 
 // @public
