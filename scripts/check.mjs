@@ -2,6 +2,7 @@
 // Default: run every check and report every failure. --fail-fast stops at the first failure.
 // --affected limits Nx tasks to what changed against --base (default origin/main or main).
 import { spawnSync } from 'node:child_process';
+import { delimiter, resolve } from 'node:path';
 
 const args = new Set(process.argv.slice(2));
 const failFast = args.has('--fail-fast');
@@ -45,7 +46,11 @@ for (const [name, cmd, cmdArgs] of steps) {
   const t0 = performance.now();
   const { status } = spawnSync(cmd, cmdArgs, {
     stdio: 'inherit',
-    env: { ...process.env, FORCE_COLOR: '1' },
+    env: {
+      ...process.env,
+      FORCE_COLOR: '1',
+      PATH: `${resolve('node_modules/.bin')}${delimiter}${process.env['PATH'] ?? ''}`,
+    },
   });
   timings.push([name, ((performance.now() - t0) / 1000).toFixed(1)]);
   if (status !== 0) {

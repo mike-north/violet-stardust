@@ -59,7 +59,7 @@
       "cache": true
     },
     "test:types": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "typecheck"],
       "inputs": ["default", "depDeclarations"],
       "cache": true
     },

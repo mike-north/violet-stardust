@@ -8,6 +8,10 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     typecheck: { include: ['tests/**/*.test-d.ts'], tsconfig: 'tsconfig.spec.json' },
-    coverage: { include: ['src/**'], reporter: ['text-summary', 'cobertura'] },
+    coverage: {
+      enabled: process.env['CI'] === 'true',
+      include: ['src/**'],
+      reporter: ['text-summary', 'cobertura'],
+    },
   },
 });
