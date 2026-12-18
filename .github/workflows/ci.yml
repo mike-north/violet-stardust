@@ -1,11 +1,44 @@
-# Repo-owned workflow: calls the reusable workflow from the Actions repo, pinned to a full SHA.
-# The SHA below is a placeholder; nothing here has been pushed or run on GitHub.
+# Self-contained CI for this sample. In real repos this job lives in the shared Actions repo as a
+# reusable workflow, pinned by SHA; it is inlined here so the sample runs on its own.
 name: ci
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   main:
-    uses: mike-north/actions/.github/workflows/ts-monorepo-ci.yml@0000000000000000000000000000000000000000 # v1.0.0
-    secrets: inherit
+    runs-on: ubuntu-latest
+    env:
+      CI: 'true'
+      NX_NO_CLOUD: 'true'
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Nx 24 keeps its local cache and its cache database under ~/.nx/<workspace hash>/.
+      # A new entry is saved per commit; the prefix restore key picks up the newest one.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nx
+          key: nx-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ts-versions
+          key: ts-versions-${{ runner.os }}-v1
+      - run: node scripts/check.mjs --ci
+      - run: node scripts/doctor.mjs --sarif doctor.sarif
+        if: always()
