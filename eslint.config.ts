@@ -58,6 +58,8 @@ export default defineConfig(
       '@nx/enforce-module-boundaries': [
         'error',
         {
+          // Tests import their own package by name, which this rule otherwise reports.
+          allowCircularSelfDependency: true,
           depConstraints: [
             {
               sourceTag: 'layer:apps',

@@ -3,7 +3,7 @@ import { Extractor, ExtractorConfig } from '@microsoft/api-extractor';
 //   build:  writes d.ts rollups and api.json only. Never touches the tracked api.md. Part of `build`.
 //   check:  build + fails if api.md would change (CI, verify:api-report).
 //   update: build + rewrites api.md (generate:api-report, pre-push).
-import { copyFileSync, existsSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const mode = process.argv[2];
@@ -15,6 +15,7 @@ const cwd = process.cwd();
 const configPath = join(cwd, 'api-extractor.json');
 const raw = ExtractorConfig.loadFile(configPath);
 if (mode === 'build') raw.apiReport = { ...raw.apiReport, enabled: false };
+mkdirSync(join(cwd, 'api-report'), { recursive: true });
 const config = ExtractorConfig.prepare({
   configObject: raw,
   configObjectFullPath: configPath,
