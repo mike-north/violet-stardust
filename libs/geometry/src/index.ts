@@ -6,4 +6,4 @@
 
 export { experimentalBounds } from './bounds.js';
 export { type PathKeys, pick } from './paths.js';
-export { distance, type Point } from './point.js';
+export { distance, origin, type Point } from './point.js';

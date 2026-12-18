@@ -23,3 +23,10 @@ export function distance(a: Point, b: Point): number {
   const dy = a.y - b.y;
   return Math.hypot(dx, dy);
 }
+
+/**
+ * The point at the origin.
+ *
+ * @public
+ */
+export const origin: Point = { x: 0, y: 0 };
