@@ -7,7 +7,8 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
     typecheck: { include: ['tests/**/*.test-d.ts'], tsconfig: 'tsconfig.spec.json' },
     coverage: {
-      enabled: process.env['CI'] === 'true',
+      // Coverage only in the runtime run: a --typecheck.only run would overwrite coverage/ with 0%.
+      enabled: process.env['CI'] === 'true' && !process.argv.includes('--typecheck.only'),
       include: ['src/**'],
       reporter: ['text-summary', 'cobertura'],
     },
