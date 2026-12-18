@@ -6,5 +6,5 @@
  * @public
  */
 export function assertNever(value: never): never {
-  throw new Error(`Unexpected value: ${String(value)}`);
+  throw new Error(`Unexpected value - ${String(value)}`);
 }

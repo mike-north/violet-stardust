@@ -7,6 +7,6 @@ describe('brand', () => {
   });
 
   it('assertNever throws', () => {
-    expect(() => assertNever('x' as never)).toThrow('Unexpected value: x');
+    expect(() => assertNever('x' as never)).toThrow('Unexpected value - x');
   });
 });
