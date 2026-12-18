@@ -99,7 +99,7 @@
       "cache": true
     },
     "verify:type-tests": {
-      "dependsOn": ["verify:api-report"],
+      "dependsOn": ["build"],
       "inputs": [
         "{projectRoot}/tests/**/*.test-d.ts",
         {
