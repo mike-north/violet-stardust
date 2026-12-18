@@ -1,0 +1,11 @@
+# Repo-owned workflow: calls the reusable workflow from the Actions repo, pinned to a full SHA.
+# The SHA below is a placeholder; nothing here has been pushed or run on GitHub.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  main:
+    uses: mike-north/actions/.github/workflows/ts-monorepo-ci.yml@0000000000000000000000000000000000000000 # v1.0.0
+    secrets: inherit
