@@ -1,0 +1,26 @@
+{
+  "name": "@sample/demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sample app.",
+  "type": "module",
+  "bin": {
+    "demo": "./dist/main.mjs"
+  },
+  "nx": {
+    "tags": [
+      "layer:apps"
+    ]
+  },
+  "dependencies": {
+    "@sample/units": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -b tsconfig.json",
+    "lint": "eslint . --suppressions-location ../../eslint-suppressions.json",
+    "test": "echo 'run through nx: test:unit'",
+    "test:unit": "vitest run",
+    "start": "node dist/main.mjs"
+  }
+}

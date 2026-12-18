@@ -1,0 +1,79 @@
+{
+  "name": "sample-standards-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "nx run-many -t build",
+    "typecheck": "nx run-many -t typecheck",
+    "lint": "nx run-many -t lint",
+    "test": "nx run-many -t test",
+    "test:unit": "nx run-many -t test:unit",
+    "test:types": "nx run-many -t test:types",
+    "generate": "nx run-many -t generate:api-report",
+    "generate:api-report": "nx run-many -t generate:api-report",
+    "verify": "nx run-many -t verify:api-report verify:package && pnpm verify:format && pnpm verify:deps",
+    "verify:api-report": "nx run-many -t verify:api-report",
+    "verify:package": "nx run-many -t verify:package",
+    "verify:format": "prettier --check .",
+    "verify:deps": "knip",
+    "verify:declarations": "node scripts/declaration-fixture.mjs",
+    "fix": "pnpm fix:format && pnpm fix:lint",
+    "fix:format": "prettier --write .",
+    "fix:lint": "nx run-many -t lint -- --fix",
+    "check": "node scripts/check.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "clean": "nx reset && pnpm -r exec rm -rf dist temp .tsbuildinfo coverage",
+    "prepare": "husky"
+  },
+  "standards": {
+    "$schema": "./standards.schema.json",
+    "typescriptExposure": "middle",
+    "typescriptRange": ">=5.5",
+    "optOuts": [
+      {
+        "rule": "subpath-exports",
+        "package": "@sample/demo",
+        "reason": "Example opt-out: an app has no exports at all."
+      }
+    ]
+  },
+  "devDependencies": {
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript7": "npm:typescript@7.1.2",
+    "@arethetypeswrong/cli": "0.18.6",
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "@eslint/js": "^10.0.0",
+    "@microsoft/api-extractor": "7.61.1",
+    "@nx/eslint-plugin": "24.1.1",
+    "@types/node": "^22.19.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-perfectionist": "5.14.0",
+    "eslint-plugin-tsdoc": "0.5.4",
+    "husky": "9.1.7",
+    "jiti": "2.7.0",
+    "knip": "6.56.2",
+    "lint-staged": "17.7.0",
+    "nx": "24.1.1",
+    "prettier": "3.10.3",
+    "publint": "0.3.25",
+    "syncpack": "15.6.0",
+    "tsdown": "0.23.10",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,mts,cts,js,mjs}": [
+      "prettier --write",
+      "eslint --fix --suppressions-location eslint-suppressions.json"
+    ],
+    "*.{json,md,yaml,yml}": [
+      "prettier --write"
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "namedInputs": {
+    "ciCacheVersion": [
+      {
+        "env": "CI_CACHE_VERSION"
+      }
+    ],
+    "sharedGlobals": [
+      "{workspaceRoot}/tsconfig.base.json",
+      "{workspaceRoot}/tsconfig.lib.base.json",
+      "ciCacheVersion"
+    ],
+    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "production": [
+      "default",
+      "!{projectRoot}/tests/**/*",
+      "!{projectRoot}/tsconfig.spec.json",
+      "!{projectRoot}/vitest.config.*",
+      "!{projectRoot}/**/*.md",
+      "!{projectRoot}/api-report/**/*",
+      "!{projectRoot}/eslint.config.*"
+    ],
+    "depDeclarations": [
+      {
+        "dependentTasksOutputFiles": "**/*.d.ts",
+        "transitive": true
+      }
+    ]
+  },
+  "targetDefaults": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["production", "^production", "{workspaceRoot}/api-extractor.base.json"],
+      "outputs": ["{projectRoot}/dist", "{projectRoot}/temp"],
+      "cache": true
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": ["default", "depDeclarations"],
+      "outputs": ["{projectRoot}/out-tsc", "{projectRoot}/**/*.tsbuildinfo"],
+      "cache": true
+    },
+    "lint": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "default",
+        "depDeclarations",
+        "{workspaceRoot}/eslint.config.ts",
+        "{workspaceRoot}/tsdoc.json",
+        "{workspaceRoot}/eslint-suppressions.json"
+      ],
+      "cache": true
+    },
+    "test:unit": {
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^production"],
+      "outputs": ["{projectRoot}/coverage"],
+      "cache": true
+    },
+    "test:types": {
+      "dependsOn": ["^build"],
+      "inputs": ["default", "depDeclarations"],
+      "cache": true
+    },
+    "test": {
+      "dependsOn": ["test:unit", "test:types"],
+      "cache": false
+    },
+    "generate:api-report": {
+      "dependsOn": ["build"],
+      "inputs": ["production", "{workspaceRoot}/api-extractor.base.json"],
+      "outputs": ["{projectRoot}/api-report", "{projectRoot}/temp"],
+      "cache": true
+    },
+    "verify:api-report": {
+      "dependsOn": ["build"],
+      "inputs": [
+        "production",
+        "{projectRoot}/api-report/**/*",
+        "{workspaceRoot}/api-extractor.base.json"
+      ],
+      "outputs": ["{projectRoot}/temp"],
+      "cache": true
+    },
+    "pack": {
+      "dependsOn": ["build"],
+      "inputs": ["production"],
+      "outputs": ["{projectRoot}/temp/package.tgz"],
+      "cache": true
+    },
+    "verify:package": {
+      "dependsOn": ["pack"],
+      "inputs": [
+        {
+          "dependentTasksOutputFiles": "**/*.tgz"
+        }
+      ],
+      "cache": true
+    },
+    "verify:type-tests": {
+      "dependsOn": ["verify:api-report"],
+      "inputs": [
+        "{projectRoot}/tests/**/*.test-d.ts",
+        {
+          "dependentTasksOutputFiles": "**/*.api.json"
+        }
+      ],
+      "cache": true
+    }
+  },
+  "parallel": 4
+}

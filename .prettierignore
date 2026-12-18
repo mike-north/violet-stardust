@@ -1,0 +1,6 @@
+dist
+temp
+coverage
+pnpm-lock.yaml
+**/api-report/*.api.md
+eslint-suppressions.json

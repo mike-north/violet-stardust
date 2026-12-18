@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "out-tsc/spec",
+    "emitDeclarationOnly": true,
+    "tsBuildInfoFile": "out-tsc/spec.tsbuildinfo",
+    "types": ["node"],
+    "paths": {
+      "@sample/units": ["./src/index.ts"],
+      "@sample/geometry": ["../geometry/dist/geometry-alpha.d.ts"]
+    }
+  },
+  "include": ["tests/**/*.ts"],
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    }
+  ]
+}

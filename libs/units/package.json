@@ -1,0 +1,38 @@
+{
+  "name": "@sample/units",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Domain lib: branded lengths and an area helper built on geometry's alpha API.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/units-public.d.ts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "nx": {
+    "tags": [
+      "layer:domain"
+    ]
+  },
+  "dependencies": {
+    "@sample/core": "workspace:*",
+    "@sample/geometry": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsdown && node ../../scripts/run-api-extractor.mjs build",
+    "typecheck": "tsc -b tsconfig.json",
+    "lint": "eslint . --suppressions-location ../../eslint-suppressions.json",
+    "test": "echo 'run through nx: test:unit test:types'",
+    "test:unit": "vitest run",
+    "test:types": "vitest run --typecheck.only",
+    "generate:api-report": "node ../../scripts/run-api-extractor.mjs update",
+    "verify:api-report": "node ../../scripts/run-api-extractor.mjs check",
+    "pack": "node ../../scripts/pack.mjs",
+    "verify:package": "node ../../scripts/verify-package.mjs",
+    "verify:type-tests": "node ../../scripts/check-utility-type-tests.mjs"
+  }
+}

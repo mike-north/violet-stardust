@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.lib.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "out-tsc/lib",
+    "emitDeclarationOnly": true,
+    "tsBuildInfoFile": "out-tsc/lib.tsbuildinfo",
+    "paths": {
+      "@sample/geometry": ["../geometry/dist/geometry-alpha.d.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

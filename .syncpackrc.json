@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/syncpack/schema.json",
+  "versionGroups": [
+    {
+      "label": "layer:foundation may not depend on any workspace package (generated from layers.yaml)",
+      "packages": ["@sample/core", "@sample/geometry"],
+      "dependencies": ["@sample/**"],
+      "dependencyTypes": ["prod"],
+      "isBanned": true
+    },
+    {
+      "label": "layer:domain may depend only on layer:foundation (generated from layers.yaml)",
+      "packages": ["@sample/units"],
+      "dependencies": ["@sample/units", "@sample/demo"],
+      "dependencyTypes": ["prod"],
+      "isBanned": true
+    },
+    {
+      "label": "Workspace packages use workspace:*",
+      "dependencies": ["@sample/**"],
+      "dependencyTypes": ["prod", "dev"],
+      "pinVersion": "workspace:*"
+    }
+  ]
+}

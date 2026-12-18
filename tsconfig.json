@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./libs/core" },
+    { "path": "./libs/geometry" },
+    { "path": "./libs/units" },
+    { "path": "./apps/demo" }
+  ]
+}

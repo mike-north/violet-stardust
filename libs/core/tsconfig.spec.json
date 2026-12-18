@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "out-tsc/spec",
+    "emitDeclarationOnly": true,
+    "tsBuildInfoFile": "out-tsc/spec.tsbuildinfo",
+    "types": ["node"],
+    "paths": { "@sample/core": ["./src/index.ts"] }
+  },
+  "include": ["tests/**/*.ts"],
+  "references": [{ "path": "./tsconfig.lib.json" }]
+}

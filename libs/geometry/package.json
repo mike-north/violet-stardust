@@ -1,0 +1,48 @@
+{
+  "name": "@sample/geometry",
+  "version": "1.0.0",
+  "description": "Published-style dual-build sample lib with a utility type and an @alpha export.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/geometry-public.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/geometry-public.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "types": "./dist/geometry-public.d.cts",
+  "files": [
+    "dist/*.mjs",
+    "dist/*.cjs",
+    "dist/*.map",
+    "dist/geometry-public.d.mts",
+    "dist/geometry-public.d.cts"
+  ],
+  "typescriptRange": ">=5.5",
+  "nx": {
+    "tags": [
+      "layer:foundation"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown && node ../../scripts/run-api-extractor.mjs build",
+    "typecheck": "tsc -b tsconfig.json",
+    "lint": "eslint . --suppressions-location ../../eslint-suppressions.json",
+    "test": "echo 'run through nx: test:unit test:types'",
+    "test:unit": "vitest run",
+    "test:types": "vitest run --typecheck.only",
+    "generate:api-report": "node ../../scripts/run-api-extractor.mjs update",
+    "verify:api-report": "node ../../scripts/run-api-extractor.mjs check",
+    "pack": "node ../../scripts/pack.mjs",
+    "verify:package": "node ../../scripts/verify-package.mjs",
+    "verify:type-tests": "node ../../scripts/check-utility-type-tests.mjs"
+  }
+}

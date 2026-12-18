@@ -1,0 +1,11 @@
+# Intended stack, top to bottom. A package may import anything in a layer strictly below it.
+layers:
+  - name: apps
+    purpose: Deployed things. Nothing imports them.
+    packages: ['@sample/demo']
+  - name: domain
+    purpose: Domain logic built from foundation pieces.
+    packages: ['@sample/units']
+  - name: foundation
+    purpose: Shared types and utilities used everywhere. Imports nothing in the workspace.
+    packages: ['@sample/core', '@sample/geometry']

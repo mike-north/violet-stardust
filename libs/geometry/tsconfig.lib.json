@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.lib.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "out-tsc/lib",
+    "emitDeclarationOnly": true,
+    "tsBuildInfoFile": "out-tsc/lib.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"]
+}
