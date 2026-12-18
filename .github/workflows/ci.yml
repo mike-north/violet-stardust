@@ -18,6 +18,9 @@ jobs:
       CI: 'true'
       NX_NO_CLOUD: 'true'
       HUSKY: '0'
+      # Nx names its cache database after the machine, so a cache restored on a fresh runner is
+      # "unrecognized" and ignored. A fixed name lets the restored entries count.
+      NX_DB_NAME: ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,8 +36,8 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nx
-          key: nx-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
-          restore-keys: nx-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+          key: nx-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ts-versions
