@@ -17,7 +17,9 @@ export type Meters = Brand<number, 'Meters'>;
  */
 export function boxArea(points: readonly Point[]): number {
   const [low, high] = experimentalBounds(points);
-  return (high.x - low.x) * (high.y - low.y);
+  const width = high.x - low.x;
+  const height = high.y - low.y;
+  return width * height;
 }
 
 /**
