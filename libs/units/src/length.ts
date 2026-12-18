@@ -19,7 +19,8 @@ export function boxArea(points: readonly Point[]): number {
   const [low, high] = experimentalBounds(points);
   const width = high.x - low.x;
   const height = high.y - low.y;
-  return width * height;
+  const area = width * height;
+  return area;
 }
 
 /**
